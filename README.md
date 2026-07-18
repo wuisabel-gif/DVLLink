@@ -7,6 +7,25 @@ static address in two operating modes:
 - **Tethered:** DVL and computer connected through the onboard switch, with a
   router and surface computer on the same LAN.
 
+## Motivation
+
+On an autonomous underwater vehicle, the DVL is the sensor that keeps
+dead-reckoning honest — if the driver can't reach it, the vehicle loses its
+velocity reference within seconds. The failure mode that motivates this model
+is mundane and common: the sensor link works on the bench (tethered, with a
+router and DHCP present) and then breaks in the water, where the tether is
+gone and no DHCP server exists — or the reverse, where a poolside laptop is
+handed the sensor's address by the router. Discovery protocols make this
+worse, not better: they behave differently in the two topologies and fail
+silently in exactly the situations where nobody can plug in a monitor.
+
+The claim this simulation pins down is that the boring answer is the correct
+one: give both sensor endpoints static addresses on one subnet, keep those
+addresses out of any DHCP pool, and rely on zero discovery. The two configs
+demonstrate that the addressing is *identical* with and without network
+infrastructure present — so the configuration validated on the bench is,
+byte for byte, the configuration that runs untethered.
+
 ## Address plan
 
 One flat subnet in both modes — the sensor endpoints never renumber:

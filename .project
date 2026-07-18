@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+    <name>DVLLink</name>
+    <comment>Static DVL networking simulation for OMNeT++ and INET</comment>
+    <projects>
+        <project>inet</project>
+    </projects>
+    <buildSpec>
+        <buildCommand>
+            <name>org.omnetpp.main.omnetppbuilder</name>
+            <arguments></arguments>
+        </buildCommand>
+    </buildSpec>
+    <natures>
+        <nature>org.omnetpp.main.omnetppnature</nature>
+    </natures>
+</projectDescription>

@@ -1,0 +1,11 @@
+# OMNeT++ generated
+results/
+out/
+*.qtenvrc
+.qtenv.ini
+*.elog
+*.vec
+*.sca
+*.vci
+# IDE
+.metadata/
